@@ -1,0 +1,151 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@300;500;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Space Grotesk", sans-serif;
+  --font-serif: "Playfair Display", serif;
+  
+  --color-neon-pink: #ff2bd6;
+  --color-neon-blue: #00f0ff;
+  --color-neon-lime: #b3ff00;
+  --color-dark-bg: #0a0a0a;
+  --color-dark-surface: #141414;
+  
+  --color-brand-border: var(--border-color);
+}
+
+@layer base {
+  :root {
+    --border-color: rgba(0, 0, 0, 0.1);
+  }
+  
+  .dark {
+    --border-color: rgba(255, 255, 255, 0.1);
+  }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    @apply transition-colors duration-300;
+  }
+
+  ::selection {
+    @apply bg-neon-pink/30 text-white;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0); }
+  50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+@utility animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+@utility editorial-mask {
+  mask-image: linear-gradient(to bottom, black 80%, transparent 100%);
+}
+
+@utility glow-pink {
+  box-shadow: 0 0 15px rgba(255, 43, 214, 0.3);
+}
+
+@utility glow-blue {
+  box-shadow: 0 0 15px rgba(0, 240, 255, 0.3);
+}
+
+@utility glow-lime {
+  box-shadow: 0 0 15px rgba(179, 255, 0, 0.3);
+}
+
+@utility text-glow-pink {
+  text-shadow: 0 0 10px rgba(255, 43, 214, 0.5);
+}
+
+@utility text-glow-blue {
+  text-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
+}
+
+@utility text-glow-lime {
+  text-shadow: 0 0 10px rgba(179, 255, 0, 0.5);
+}
+
+/* Masonry-like grid for gallery */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.dark {
+  --bg-color: var(--color-dark-bg);
+  --text-color: #ffffff;
+  --surface-color: var(--color-dark-surface);
+  --text-muted: rgba(255, 255, 255, 0.6);
+}
+
+.light {
+  --bg-color: #ffffff;
+  --text-color: #0a0a0a;
+  --surface-color: #f3f4f6;
+  --text-muted: rgba(0, 0, 0, 0.6);
+}
+
+/* Button Base Styles */
+.btn-primary {
+  @apply px-10 py-4 font-bold rounded-full glow-pink hover:scale-105 transition-all flex items-center justify-center gap-2;
+}
+
+.dark .btn-primary {
+  @apply bg-white text-black shadow-[0_0_30px_rgba(255,255,255,0.1)];
+}
+
+.light .btn-primary {
+  @apply bg-black text-white shadow-[0_0_30px_rgba(0,0,0,0.1)];
+}
+
+.btn-secondary {
+  @apply px-10 py-4 border rounded-full transition-all flex items-center justify-center gap-2 font-bold;
+}
+
+.dark .btn-secondary {
+  @apply border-white/20 text-white hover:border-white hover:bg-white/5;
+}
+
+.light .btn-secondary {
+  @apply border-black/20 text-black hover:border-black hover:bg-black/5;
+}
+
+.light .text-white\/60, .light .text-white\/70, .light .text-white\/40 {
+  color: rgba(10, 10, 10, 0.7) !important;
+}
+
+.light .text-white {
+  color: #0a0a0a !important;
+}
+
+.light .bg-dark-surface {
+  background-color: #f3f4f6 !important;
+}
+
+.light .bg-white\/5 {
+  background-color: rgba(0, 0, 0, 0.03) !important;
+}
+
+.light .border-white\/5, .light .border-white\/10, .light .border-white\/20 {
+  border-color: rgba(0, 0, 0, 0.1) !important;
+}
+
+.light .drop-shadow-\[0_0_20px_rgba\(255\,43\,214\,0\.6\)\] {
+  filter: drop-shadow(0 0 10px rgba(255, 43, 214, 0.2));
+}
+
+.light .animate-pulse {
+  opacity: 0.3;
+}
